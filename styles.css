@@ -25,4 +25,84 @@ h1{
     margin-bottom: 30px;
     color: #94A3B8;
 }
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    background-color: #334155;
+}
+.player-score{
+    flex: 1;
+}
+.computer-score{
+    flex: 1;
+}
+
+#player-score, #computer-score {
+    font-size: 40px;
+    font-weight: bold;
+    color: #F8FAFC;
+    margin-top: 10px;
+}
+
+.scoreboard h2 {
+    font-size: 18px;
+    color: #94A3B8;
+    margin: 0;
+}
+.choices{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.choice{
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #3B82F6;
+    color:#fff;
+}
+.choice:hover{
+    background-color: #2563EB;
+}
+.icons{
+    font-size: 24px;
+}
+.result{
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    background-color: #334155;
+}
+#winner{
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: #FACC15;
+}
+#user-choice,
+#computer-choice{
+    margin: 8px 0;
+    color: #CBD5E1;
+}
+.play-again{
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #22C55E;
+    transition: 0.2s;
+}
+.play-again:hover{
+    transform: translateY(-3px);
+    background-color: #16A34A;
+}
     
