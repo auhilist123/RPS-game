@@ -21,6 +21,16 @@ const winSound = new Audio("sounds/win.wav");
 const loseSound = new Audio("sounds/lose.wav");
 const drawSound = new Audio("sounds/draw.wav");
 
+winSound.preload = "auto";
+loseSound.preload = "auto";
+drawSound.preload = "auto";
+
+function playSound(sound) {
+    sound.pause();
+    sound.currentTime = 0;
+    sound.play().catch(function() {});
+}
+
 function getComputerChoice(){
     const choices = ["rock", "paper","scissors"];
     const randomIndex = Math.floor(Math.random()*3);
@@ -62,18 +72,18 @@ function playRound(playerChoice){
         playerScoreEl.textContent = playerScore;
         winnerEl.textContent = "You win! 🎉";
         winnerEl.className = "win";
-        winSound.play();
+        playSound(winSound);
     } else if(result === "computer"){
         computerScore++;
         computerScoreEl.textContent = computerScore;
         winnerEl.textContent = "Computer wins! 😢";
         winnerEl.className = "lose";
-        loseSound.play();
+        playSound(loseSound);
     }
     else {
         winnerEl.textContent = "It's a draw! 😐";
         winnerEl.className = "draw";
-        drawSound.play();
+        playSound(drawSound);
     }
 
     if (playerScore === WINNING_SCORE) {
