@@ -67,9 +67,11 @@ h1{
     cursor: pointer;
     background-color: #3B82F6;
     color:#fff;
+    transition: 0.2s;
 }
 .choice:hover:not(:disabled){
     background-color: #2563EB;
+    transform: translateY(-3px);
 }
 .choice:disabled{
     background-color: #64748B;
