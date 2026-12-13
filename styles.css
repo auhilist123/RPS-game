@@ -68,8 +68,12 @@ h1{
     background-color: #3B82F6;
     color:#fff;
 }
-.choice:hover{
+.choice:hover:not(:disabled){
     background-color: #2563EB;
+}
+.choice:disabled{
+    background-color: #64748B;
+    cursor: not-allowed;
 }
 .icons{
     font-size: 24px;

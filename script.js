@@ -68,6 +68,12 @@ function playRound(playerChoice){
         gameOver = true;
     }
 
+    if (gameOver) {
+        choiceButtons.forEach(function(button) {
+            button.disabled = true;
+        });
+    }
+
 }
 
 playAgainBtn.addEventListener("click", function() {
@@ -79,4 +85,8 @@ playAgainBtn.addEventListener("click", function() {
     computerChoiceEl.textContent = "Computer's choice: ";
     winnerEl.textContent = "Let's play! 🎉";
     gameOver = false;
+
+    choiceButtons.forEach(function(button) {
+        button.disabled = false;
+    });
 });
