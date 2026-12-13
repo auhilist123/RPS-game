@@ -17,9 +17,9 @@ const choiceDisplay = {
     scissors: "✌️ Scissors"
 };
 
-const winSound = new Audio("sounds/win.mp3");
-const loseSound = new Audio("sounds/lose.mp3");
-const drawSound = new Audio("sounds/draw.mp3");
+const winSound = new Audio("sounds/win.wav");
+const loseSound = new Audio("sounds/lose.wav");
+const drawSound = new Audio("sounds/draw.wav");
 
 function getComputerChoice(){
     const choices = ["rock", "paper","scissors"];
@@ -99,8 +99,8 @@ playAgainBtn.addEventListener("click", function() {
     computerScore = 0;
     playerScoreEl.textContent = playerScore ;
     computerScoreEl.textContent = computerScore;
-    userChoiceEl.textContent = "Your choice ";
-    computerChoiceEl.textContent = "Computer's choice ";
+    userChoiceEl.textContent = "Your choice";
+    computerChoiceEl.textContent = "Computer's choice";
     winnerEl.textContent = "Choose your move!";
     winnerEl.className = "draw";
     gameOver = false;
