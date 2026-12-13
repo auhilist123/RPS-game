@@ -11,6 +11,12 @@ let computerScore = 0;
 const WINNING_SCORE = 5;
 let gameOver = false;
 
+const choiceDisplay = {
+    rock: "✊ Rock",
+    paper: "✋ Paper",
+    scissors: "✌️ Scissors"
+};
+
 function getComputerChoice(){
     const choices = ["rock", "paper","scissors"];
     const randomIndex = Math.floor(Math.random()*3);
@@ -44,8 +50,8 @@ function playRound(playerChoice){
     const computerChoice = getComputerChoice();
     const result = getWinner(playerChoice, computerChoice);
 
-    userChoiceEl.textContent = "Your choice: " + playerChoice;
-    computerChoiceEl.textContent = "Computer's choice: " + computerChoice;
+    userChoiceEl.textContent = "Your choice: " + choiceDisplay[playerChoice];
+    computerChoiceEl.textContent = "Computer's choice: " + choiceDisplay[computerChoice];
 
     if(result === "player"){
         playerScore++;
