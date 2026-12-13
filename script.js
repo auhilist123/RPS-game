@@ -17,6 +17,10 @@ const choiceDisplay = {
     scissors: "✌️ Scissors"
 };
 
+const winSound = new Audio("sounds/win.mp3");
+const loseSound = new Audio("sounds/lose.mp3");
+const drawSound = new Audio("sounds/draw.mp3");
+
 function getComputerChoice(){
     const choices = ["rock", "paper","scissors"];
     const randomIndex = Math.floor(Math.random()*3);
@@ -57,20 +61,28 @@ function playRound(playerChoice){
         playerScore++;
         playerScoreEl.textContent = playerScore;
         winnerEl.textContent = "You win! 🎉";
+        winnerEl.className = "win";
+        winSound.play();
     } else if(result === "computer"){
         computerScore++;
         computerScoreEl.textContent = computerScore;
         winnerEl.textContent = "Computer wins! 😢";
+        winnerEl.className = "lose";
+        loseSound.play();
     }
     else {
         winnerEl.textContent = "It's a draw! 😐";
+        winnerEl.className = "draw";
+        drawSound.play();
     }
 
     if (playerScore === WINNING_SCORE) {
         winnerEl.textContent = "🏆 You won the game!";
+        winnerEl.className = "win";
         gameOver = true;
     } else if (computerScore === WINNING_SCORE) {
         winnerEl.textContent = "🤖 Computer won the game!";
+        winnerEl.className = "lose";
         gameOver = true;
     }
 
@@ -87,9 +99,10 @@ playAgainBtn.addEventListener("click", function() {
     computerScore = 0;
     playerScoreEl.textContent = playerScore ;
     computerScoreEl.textContent = computerScore;
-    userChoiceEl.textContent = "Your choice: ";
-    computerChoiceEl.textContent = "Computer's choice: ";
-    winnerEl.textContent = "Let's play! 🎉";
+    userChoiceEl.textContent = "Your choice ";
+    computerChoiceEl.textContent = "Computer's choice ";
+    winnerEl.textContent = "Choose your move!";
+    winnerEl.className = "draw";
     gameOver = false;
 
     choiceButtons.forEach(function(button) {
